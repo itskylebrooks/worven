@@ -210,8 +210,8 @@ For real device install testing, local HTTPS is supported through `mkcert`.
 
 ### Requirements
 
-- Node.js 18+
-- pnpm 9+
+- Node.js 24+
+- pnpm 10+
 
 ### Install dependencies
 
@@ -278,7 +278,8 @@ Run checks:
 pnpm lint
 pnpm typecheck
 pnpm test
-pnpm ci
+pnpm format:check
+pnpm check
 ```
 
 ## Available Scripts
@@ -296,7 +297,8 @@ pnpm ci
 - `pnpm test`: run Vitest once
 - `pnpm test:watch`: run Vitest in watch mode
 - `pnpm format`: run Prettier
-- `pnpm ci`: run lint, typecheck, tests, and production build
+- `pnpm format:check`: check formatting with Prettier
+- `pnpm check`: run format check, lint, typecheck, tests, and production build
 
 ## Project Structure
 
