@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  isTranslationApiResultForRequest,
-  isTranslationRequest,
-} from './translation-contract';
+import { isTranslationApiResultForRequest, isTranslationRequest } from './translation-contract';
 import type { TranslationRequest } from '../types';
 
 const sentenceRequest: TranslationRequest = {

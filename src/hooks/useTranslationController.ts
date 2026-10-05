@@ -25,25 +25,19 @@ function createHistoryItemId() {
     : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
 }
 
-function resolveSentenceAlternatives(
-  result: TranslationResult,
-  fallbackAlternatives?: string[],
-) {
+function resolveSentenceAlternatives(result: TranslationResult, fallbackAlternatives?: string[]) {
   if (fallbackAlternatives && fallbackAlternatives.length > 0) {
     return fallbackAlternatives;
   }
 
-  return result.mode === 'sentence' && result.data.alternative
-    ? [result.data.alternative]
-    : [];
+  return result.mode === 'sentence' && result.data.alternative ? [result.data.alternative] : [];
 }
 
 export function useTranslationController({
   settings,
   updateSettings,
 }: UseTranslationControllerOptions) {
-  const [directionMode, setDirectionMode] =
-    useState<TranslationDirectionMode>('source_to_target');
+  const [directionMode, setDirectionMode] = useState<TranslationDirectionMode>('source_to_target');
   const [sourceText, setSourceText] = useState('');
   const [result, setResult] = useState<TranslationResult | null>(null);
   const [sentenceAlternatives, setSentenceAlternatives] = useState<string[]>([]);

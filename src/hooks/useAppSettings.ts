@@ -1,10 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import {
-  applyTheme,
-  loadSettings,
-  loadSettingsSnapshot,
-  persistSettings,
-} from '../lib/settings';
+import { applyTheme, loadSettings, loadSettingsSnapshot, persistSettings } from '../lib/settings';
 import type { AppSettings } from '../types';
 
 export function useAppSettings() {

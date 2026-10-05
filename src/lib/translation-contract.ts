@@ -14,26 +14,18 @@ import type {
 } from '../types.js';
 
 export type TranslationApiResult =
-  | WordTranslationPayload
-  | SentenceTranslationPayload
-  | VerbConjugationExpansionPayload;
+  WordTranslationPayload | SentenceTranslationPayload | VerbConjugationExpansionPayload;
 
 export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 export function isTranslationContext(value: unknown): value is TranslationContext {
-  return (
-    typeof value === 'string' &&
-    TRANSLATION_CONTEXTS.some((context) => context === value)
-  );
+  return typeof value === 'string' && TRANSLATION_CONTEXTS.some((context) => context === value);
 }
 
 export function isSupportedLanguage(value: unknown): value is string {
-  return (
-    typeof value === 'string' &&
-    SUPPORTED_LANGUAGES.some((language) => language === value)
-  );
+  return typeof value === 'string' && SUPPORTED_LANGUAGES.some((language) => language === value);
 }
 
 function isWordAlternative(value: unknown): value is WordAlternative {
@@ -69,9 +61,7 @@ export function isVerbConjugationData(value: unknown): value is VerbConjugationD
 }
 
 export function isNounCaseData(value: unknown): value is NounCaseData {
-  return (
-    isRecord(value) && Array.isArray(value.tables) && value.tables.every(isLabeledFormTable)
-  );
+  return isRecord(value) && Array.isArray(value.tables) && value.tables.every(isLabeledFormTable);
 }
 
 export function isWordTranslationPayload(value: unknown): value is WordTranslationPayload {
@@ -91,9 +81,7 @@ export function isWordTranslationPayload(value: unknown): value is WordTranslati
   );
 }
 
-export function isSentenceTranslationPayload(
-  value: unknown,
-): value is SentenceTranslationPayload {
+export function isSentenceTranslationPayload(value: unknown): value is SentenceTranslationPayload {
   return (
     isRecord(value) &&
     typeof value.translation === 'string' &&

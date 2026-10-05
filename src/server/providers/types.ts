@@ -5,6 +5,4 @@ import type {
 } from '../../types.js';
 
 export type RawTranslationPayload =
-  | WordTranslationPayload
-  | SentenceTranslationPayload
-  | VerbConjugationExpansionPayload;
+  WordTranslationPayload | SentenceTranslationPayload | VerbConjugationExpansionPayload;

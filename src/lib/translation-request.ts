@@ -1,8 +1,4 @@
-import type {
-  AppSettings,
-  TranslationDirectionMode,
-  TranslationRequest,
-} from '../types';
+import type { AppSettings, TranslationDirectionMode, TranslationRequest } from '../types';
 
 type RequestSettings = Pick<
   AppSettings,
@@ -28,10 +24,7 @@ interface VerbConjugationRequestOptions extends BaseRequestOptions {
   requestVerbConjugationExpansion: true;
 }
 
-type RequestOptions =
-  | SentenceRequestOptions
-  | WordRequestOptions
-  | VerbConjugationRequestOptions;
+type RequestOptions = SentenceRequestOptions | WordRequestOptions | VerbConjugationRequestOptions;
 
 export function buildTranslationRequest(
   settings: RequestSettings,

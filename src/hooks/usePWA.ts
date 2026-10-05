@@ -1,11 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 
 export type PWAInstallMode =
-  | 'native-prompt'
-  | 'ios-share'
-  | 'safari-mac'
-  | 'android-manual'
-  | 'unsupported';
+  'native-prompt' | 'ios-share' | 'safari-mac' | 'android-manual' | 'unsupported';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;

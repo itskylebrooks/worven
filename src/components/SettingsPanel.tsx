@@ -68,8 +68,8 @@ function getInstallModalCopy(mode: PWAInstallMode) {
         message: (
           <>
             <p>
-              On iPhone or iPad, open Worven in <strong>Safari</strong>, tap{' '}
-              <strong>Share</strong>, then choose <strong>Add to Home Screen</strong>.
+              On iPhone or iPad, open Worven in <strong>Safari</strong>, tap <strong>Share</strong>,
+              then choose <strong>Add to Home Screen</strong>.
             </p>
             <p className="mt-2">
               If you opened Worven in another iOS browser and do not see that option, switch to
@@ -83,8 +83,8 @@ function getInstallModalCopy(mode: PWAInstallMode) {
         title: 'Install Worven',
         message: (
           <p>
-            In Safari on macOS, click <strong>Share</strong> and choose{' '}
-            <strong>Add to Dock</strong>.
+            In Safari on macOS, click <strong>Share</strong> and choose <strong>Add to Dock</strong>
+            .
           </p>
         ),
       };
@@ -110,9 +110,7 @@ function getInstallModalCopy(mode: PWAInstallMode) {
         title: 'Install Worven',
         message: (
           <>
-            <p>
-              Install is not available in this browser right now. Try Chrome, Edge, or Safari.
-            </p>
+            <p>Install is not available in this browser right now. Try Chrome, Edge, or Safari.</p>
             <p className="mt-2">
               Firefox on desktop does not currently support manifest-installed PWAs, and private or
               incognito windows can also block installation.

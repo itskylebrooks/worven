@@ -14,7 +14,7 @@ describe('buildTranslationPrompts', () => {
     });
 
     expect(prompt.systemPrompt).toContain(
-      'The foreign-language term being learned is the translated output in German, not the user\'s source text.',
+      "The foreign-language term being learned is the translated output in German, not the user's source text.",
     );
     expect(prompt.userPrompt).toContain('Foreign-language term location: translated output');
     expect(prompt.userPrompt).toContain(

@@ -50,9 +50,7 @@ export function normalizeTranslationResult(
       wordPayload.alternatives,
       primarySplit.fallbackAlternatives,
     );
-    const antonyms = normalizeWordRelations(
-      'antonyms' in wordPayload ? wordPayload.antonyms : [],
-    );
+    const antonyms = normalizeWordRelations('antonyms' in wordPayload ? wordPayload.antonyms : []);
 
     const examples = wordPayload.examples
       .filter(
@@ -333,4 +331,3 @@ function splitPrimaryAndFallbackAlternatives(primary: string) {
     fallbackAlternatives: pieces.slice(1),
   };
 }
-

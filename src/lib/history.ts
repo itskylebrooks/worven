@@ -13,12 +13,7 @@ import {
   isSupportedLanguage,
   isTranslationContext,
 } from './translation-contract';
-import {
-  DEFAULT_PROVIDER,
-  PROVIDER_MODELS,
-  isAllowedModel,
-  isProviderId,
-} from './provider-config';
+import { DEFAULT_PROVIDER, PROVIDER_MODELS, isAllowedModel, isProviderId } from './provider-config';
 
 export const HISTORY_STORAGE_KEY = 'worven-history';
 export const HISTORY_STORAGE_VERSION = 1;
@@ -41,7 +36,9 @@ function isStringArray(value: unknown): value is string[] {
   return Array.isArray(value) && value.every((item) => typeof item === 'string');
 }
 
-function isWordAlternative(value: unknown): value is WordTranslationPayload['alternatives'][number] {
+function isWordAlternative(
+  value: unknown,
+): value is WordTranslationPayload['alternatives'][number] {
   return isRecord(value) && typeof value.term === 'string' && typeof value.gloss === 'string';
 }
 
@@ -123,7 +120,9 @@ function normalizeWordTranslationPayload(item: WordTranslationPayload): WordTran
   const verbConjugation = normalizeVerbConjugationData(item.verbConjugation);
   const nounCases = normalizeNounCaseData(item.nounCases);
   const legacyGrammar =
-    'grammar' in item && typeof item.grammar === 'object' && item.grammar !== null ? item.grammar : null;
+    'grammar' in item && typeof item.grammar === 'object' && item.grammar !== null
+      ? item.grammar
+      : null;
   const etymology =
     typeof item.etymology === 'string'
       ? item.etymology
@@ -235,9 +234,7 @@ function normalizeHistoryItem(item: LegacyTranslationHistoryItem): TranslationHi
   return {
     ...item,
     provider,
-    model: isAllowedModel(provider, item.model)
-      ? item.model
-      : PROVIDER_MODELS[provider][0],
+    model: isAllowedModel(provider, item.model) ? item.model : PROVIDER_MODELS[provider][0],
     result: normalizedResult,
     sentenceAlternatives: Array.isArray(item.sentenceAlternatives)
       ? item.sentenceAlternatives

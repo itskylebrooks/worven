@@ -111,9 +111,7 @@ describe('usePWA', () => {
   });
 
   it('uses the manual Android path for Firefox on Android', () => {
-    mockUserAgent(
-      'Mozilla/5.0 (Android 14; Mobile; rv:136.0) Gecko/136.0 Firefox/136.0',
-    );
+    mockUserAgent('Mozilla/5.0 (Android 14; Mobile; rv:136.0) Gecko/136.0 Firefox/136.0');
     mockMatchMedia();
 
     const { result } = renderHook(() => usePWA());

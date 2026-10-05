@@ -1,10 +1,6 @@
 import { isTranslationRequest } from '../lib/translation-contract.js';
 import { isAllowedModel, isProviderId } from '../lib/provider-config.js';
-import {
-  callProvider,
-  normalizeProviderFailure,
-  ProviderError,
-} from './providers/index.js';
+import { callProvider, normalizeProviderFailure, ProviderError } from './providers/index.js';
 import { normalizeTranslationResult } from './normalize-result.js';
 import type { ProviderId, TranslationRequest } from '../types.js';
 
@@ -164,8 +160,7 @@ function isAllowedRequestOrigin(headers: RequestHeaders): boolean {
     return true;
   }
 
-  const host =
-    getHeaderValue(headers, 'x-forwarded-host') ?? getHeaderValue(headers, 'host');
+  const host = getHeaderValue(headers, 'x-forwarded-host') ?? getHeaderValue(headers, 'host');
   if (!host) {
     return false;
   }
@@ -226,7 +221,10 @@ function parseTranslateApiInput(value: unknown): TranslateApiInput {
 
 function resolveProviderApiKey(apiKey: string | undefined) {
   if (!apiKey?.trim()) {
-    throw new ApiError(400, 'Add an API key for the selected provider in Settings before translating.');
+    throw new ApiError(
+      400,
+      'Add an API key for the selected provider in Settings before translating.',
+    );
   }
 
   return apiKey.trim();

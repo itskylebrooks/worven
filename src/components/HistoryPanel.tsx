@@ -137,9 +137,7 @@ export function HistoryPanel({
                 >
                   <div className="min-w-0 sm:pr-24">
                     <div className="flex min-w-0 items-start gap-3">
-                      <div
-                        className="max-w-[45%] shrink-0 whitespace-pre-wrap break-words text-base leading-7 text-strong"
-                      >
+                      <div className="max-w-[45%] shrink-0 whitespace-pre-wrap break-words text-base leading-7 text-strong">
                         {displaySourceText}
                       </div>
 

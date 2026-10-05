@@ -3,13 +3,7 @@ export type ThemeMode = 'system' | 'light' | 'dark';
 export type TranslationMode = 'word' | 'sentence';
 export type TranslationDirectionMode = 'source_to_target' | 'target_to_native';
 export type TranslationContext =
-  | 'General'
-  | 'Formal'
-  | 'Legal'
-  | 'Medical'
-  | 'Technical'
-  | 'Casual'
-  | 'Literary';
+  'General' | 'Formal' | 'Legal' | 'Medical' | 'Technical' | 'Casual' | 'Literary';
 
 export interface WordUsageExample {
   source: string;

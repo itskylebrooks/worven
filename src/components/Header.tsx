@@ -8,12 +8,7 @@ interface HeaderProps {
   onOpenSettings: () => void;
 }
 
-export function Header({
-  providerLabel,
-  context,
-  onOpenHistory,
-  onOpenSettings,
-}: HeaderProps) {
+export function Header({ providerLabel, context, onOpenHistory, onOpenSettings }: HeaderProps) {
   return (
     <header className="sticky top-0 z-40 bg-app">
       <div className="relative flex items-center justify-between py-2.5 sm:py-3">

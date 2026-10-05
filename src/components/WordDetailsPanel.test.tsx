@@ -19,8 +19,7 @@ describe('WordDetailsPanel', () => {
             { term: 'bleiben', gloss: 'to stay' },
             { term: 'anhalten', gloss: 'to stop' },
           ],
-          etymology:
-            'From Old High German "gangan", later leveled into the modern verb "gehen".',
+          etymology: 'From Old High German "gangan", later leveled into the modern verb "gehen".',
           pronunciation: 'GAY-en',
           verbConjugation: {
             coverage: 'basic',

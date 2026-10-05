@@ -94,29 +94,33 @@ async function withStore<T>(
 }
 
 async function readStoredKey(): Promise<CryptoKey | null> {
-  return withStore('readonly', async (store) =>
-    new Promise<CryptoKey | null>((resolve, reject) => {
-      const request = store.get(SETTINGS_KEY_ID);
+  return withStore(
+    'readonly',
+    async (store) =>
+      new Promise<CryptoKey | null>((resolve, reject) => {
+        const request = store.get(SETTINGS_KEY_ID);
 
-      request.onsuccess = () => {
-        const record = request.result as { id: string; key?: CryptoKey } | undefined;
-        resolve(record?.key ?? null);
-      };
-      request.onerror = () =>
-        reject(request.error ?? new Error('Could not read secure storage key.'));
-    }),
+        request.onsuccess = () => {
+          const record = request.result as { id: string; key?: CryptoKey } | undefined;
+          resolve(record?.key ?? null);
+        };
+        request.onerror = () =>
+          reject(request.error ?? new Error('Could not read secure storage key.'));
+      }),
   );
 }
 
 async function writeStoredKey(key: CryptoKey): Promise<void> {
-  await withStore('readwrite', async (store) =>
-    new Promise<void>((resolve, reject) => {
-      const request = store.put({ id: SETTINGS_KEY_ID, key });
+  await withStore(
+    'readwrite',
+    async (store) =>
+      new Promise<void>((resolve, reject) => {
+        const request = store.put({ id: SETTINGS_KEY_ID, key });
 
-      request.onsuccess = () => resolve();
-      request.onerror = () =>
-        reject(request.error ?? new Error('Could not persist secure storage key.'));
-    }),
+        request.onsuccess = () => resolve();
+        request.onerror = () =>
+          reject(request.error ?? new Error('Could not persist secure storage key.'));
+      }),
   );
 }
 
